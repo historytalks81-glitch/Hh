@@ -1,0 +1,22 @@
+{
+  "name": "ironman-snap-remotion",
+  "version": "1.0.0",
+  "description": "What If Only Iron Man Survived The Snap \u2014 Pure Code 2.5D Remotion Project for GitHub Actions Rendering",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render src/index.ts IronManSnap out/ironman_snap_1080x1920.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:4k": "remotion render src/index.ts IronManSnap out/ironman_snap_4k_60fps.mp4 --props='{\"includeMusic\":true,\"fps\":60,\"scale\":2}' --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
