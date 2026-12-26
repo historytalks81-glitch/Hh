@@ -1,177 +1,164 @@
-# Kis state ne Bharat ko kya diya - Uttar Pradesh (48 s, Hinglish captions, no travel lines)
-import json, math, os
-_UP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "up.json")))
-
-VIDEO_END = 48.06
+"""Maharashtra gift reel. All timing / camera / events live here."""
+AUDIO_FILE = "voiceover.mp3"
+VIDEO_END = 44.04
+UNROLL_CUT = -180.0
+HOOK_EASE = True
 HOOK_BLUR = 1.6
-CAPTION = dict(size=42, y=1070)
+AVATAR_CAP = (170, 40, 40)
+CAPTION = dict(size=44, y=1050)
 
-# (Hinglish caption, start, end, yellow words) - timings aligned to the voiceover
 PHRASES = [
-    ("Chalo dekhte hain, kis state ne Bharat ko kya diya.", 0.09, 2.67, {"state", "bharat"}),
-    ("Aaj baari hai Uttar Pradesh ki.", 2.71, 4.37, {"uttar", "pradesh"}),
-    ("Pehla gift: chai ki meethi cheeni.", 4.37, 6.45, {"gift", "cheeni"}),
-    ("Ganna sabse zyada Uttar Pradesh mein hota hai.", 6.45, 8.89, {"ganna", "zyada"}),
-    ("Doosra gift: aamon ka raja.", 8.89, 10.47, {"gift", "raja"}),
-    ("Malihabad ka Dussehri aam.", 10.47, 12.02, {"malihabad", "dussehri"}),
-    ("Garmi ki sabse badi khushi.", 12.05, 13.61, {"khushi"}),
-    ("Teesra gift: Kathak.", 13.61, 14.62, {"gift", "kathak"}),
-    ("Ghungroo ki awaaz se kahani sunane wala dance, yahin se aaya.", 14.64, 17.28, {"ghungroo", "dance"}),
-    ("Chautha gift: Taj Mahal. Agra mein.", 17.35, 19.75, {"gift", "taj", "mahal", "agra"}),
-    ("Duniya bhar se log yahan selfie lene aate hain.", 19.75, 21.95, {"selfie"}),
-    ("Paanchva gift: Kashi. Varanasi.", 21.95, 23.52, {"gift", "kashi", "varanasi"}),
-    ("Ganga kinare subah ki aarti, aur Banarasi saree.", 23.56, 26.61, {"ganga", "aarti", "banarasi", "saree"}),
-    ("Chhatha gift: Meerut.", 26.61, 27.65, {"gift", "meerut"}),
-    ("1857 ki azadi ki ladai ki chingari yahin se bhadki.", 27.67, 31.26, {"1857", "chingari"}),
-    ("Saatvan gift: Kumbh Mela, Prayagraj.", 31.26, 32.99, {"gift", "kumbh", "prayagraj"}),
-    ("Duniya ka sabse bada dharmik mela.", 33.02, 35.19, {"bada", "mela"}),
-    ("Aur ek aur: Lok Sabha mein sabse zyada seats, 80, Uttar Pradesh ke paas hain.", 35.19, 39.35, {"lok", "sabha", "80"}),
-    ("Toh ye tha Uttar Pradesh ka gift pack.", 39.35, 41.0, {"gift", "pack"}),
-    ("Agla state kaunsa chahiye?", 41.06, 42.26, {"state"}),
-    ("Comment mein apne state ka naam likho,", 42.26, 43.95, {"comment", "naam"}),
-    ("aur channel ko subscribe karo.", 43.98, 45.38, {"subscribe"}),
-    ("Chalo dekhte hain, kis state ne Bharat ko kya diya.", 45.38, 48.0, {"state", "bharat"}),
+    ("Chalo dekhte hain, kis state ne Bharat ko kya diya.", 0.09, 2.46, {"state", "bharat"}),
+    ("Aaj baari hai Maharashtra ki.", 2.46, 4.44, {"maharashtra"}),
+    ("Pehla gift: Mumbai, Bharat ki financial capital.", 4.44, 7.57, {"mumbai", "financial", "capital"}),
+    ("RBI aur Asia ka sabse purana stock exchange yahin hai.", 7.57, 10.96, {"rbi", "asia", "stock", "exchange"}),
+    ("Doosra gift: Bollywood.", 10.96, 12.99, {"bollywood"}),
+    ("Filmon ki duniya ka dil, Mumbai mein dhadakta hai.", 12.99, 15.16, {"dil", "mumbai"}),
+    ("Teesra gift: pehli train.", 15.16, 16.67, {"pehli", "train"}),
+    ("1853 mein Bori Bunder se Thane tak chali.", 16.67, 19.69, {"1853", "bori", "bunder", "thane"}),
+    ("Chautha gift: Ajanta aur Ellora ki gufayein.", 19.69, 21.63, {"ajanta", "ellora"}),
+    ("Patthar mein ukeri hui kahaniyan.", 21.63, 23.08, {"patthar", "kahaniyan"}),
+    ("Paanchwa gift: Ratnagiri ka Hapus aam, yaani Alphonso.", 23.08, 25.71, {"ratnagiri", "hapus", "alphonso"}),
+    ("Naam sunte hi muh mein paani.", 25.71, 26.74, {"paani"}),
+    ("Chhatha gift: Nashik.", 26.74, 28.50, {"nashik"}),
+    ("Angooron aur wine ki rajdhani.", 28.50, 30.64, {"angooron", "wine"}),
+    ("Saatwa gift: Ganesh Chaturthi.", 30.64, 32.57, {"ganesh", "chaturthi"}),
+    ("Ganpati Bappa Morya!", 32.57, 34.40, {"ganpati", "bappa", "morya"}),
+    ("Aur ek aur: India ki sabse badi state economy,", 34.40, 36.30, {"sabse", "badi", "economy"}),
+    ("aur Pune jaisa IT hub.", 36.30, 37.30, {"pune", "it", "hub"}),
+    ("Toh ye tha Maharashtra ka gift pack.", 37.30, 38.60, {"maharashtra", "gift", "pack"}),
+    ("Agla state kaun sa chahiye?", 38.60, 40.10, {"agla", "state"}),
+    ("Comment mein apne state ka naam likho,", 40.10, 41.30, {"comment", "naam"}),
+    ("aur channel ko subscribe karo.", 41.30, 42.27, {"subscribe"}),
+    ("Chalo dekhte hain, kis state ne Bharat ko kya diya.", 42.27, 44.00, {"state", "bharat"}),
 ]
 
-# no travelling line / no walker: waypoints are unused placeholders, the line never starts
-WAYPOINTS = [("a", 80.0, 27.0, "w"), ("b", 80.1, 27.0, "w")]
-ROUTE_SCHEDULE = [(0, 0)]
+WAYPOINTS = [("a", 72.88, 19.07, "w"), ("b", 75.7, 19.3, "w")]
+ROUTE_SCHEDULE = [(0.0, 0)]
+ROUTE_HIDE = [(0.0, 100.0)]
 WALKER = None
+
+HOME = (75.7, 19.3, 110.0, -25, 52)
+CAMERA = [
+    (0.0, *HOME),
+    (1.6, 78.5, 21.0, 20, 0, 34),
+    (2.46, 78.0, 21.0, 22, 3, 36),
+    (4.0, 76.3, 19.0, 68, -6, 38),
+    (4.44, 76.2, 19.0, 70, -6, 38),
+    (5.6, 73.4, 19.0, 120, 8, 42),
+    (7.57, 73.3, 19.0, 135, 4, 44),
+    (8.8, 73.1, 18.9, 160, -8, 46),
+    (10.96, 73.15, 18.95, 150, -12, 44),
+    (12.0, 73.3, 19.0, 115, 10, 40),
+    (15.16, 73.2, 19.05, 145, 2, 44),
+    (16.4, 73.0, 19.1, 170, -8, 38),
+    (19.69, 73.05, 19.1, 185, -3, 36),
+    (21.0, 75.4, 20.2, 120, 10, 44),
+    (23.08, 75.35, 20.2, 150, -4, 48),
+    (24.4, 73.7, 17.3, 115, -10, 42),
+    (26.74, 73.6, 17.2, 140, -4, 44),
+    (28.0, 74.0, 19.9, 120, 10, 44),
+    (30.64, 73.9, 19.95, 140, 2, 46),
+    (31.8, 75.9, 19.0, 66, -8, 36),
+    (34.4, 75.9, 19.0, 76, 6, 40),
+    (36.0, 75.8, 19.0, 68, 0, 36),
+    (37.3, 74.3, 18.7, 110, -8, 42),
+    (38.6, 76.3, 19.0, 66, 0, 34),
+    (40.1, 78.5, 21.0, 24, 6, 34),
+    (42.27, 78.3, 21.0, 22, -4, 34),
+    (43.95, *HOME),
+]
+
+mumbai, thane, ajanta, ellora = (72.877, 19.07), (72.98, 19.22), (75.70, 20.55), (75.18, 20.03)
+ratna, nashik, pune = (73.31, 16.99), (73.79, 20.0), (73.86, 18.52)
+
+def tag(text, t0, t1, y, size=56, mode="white", rot=0, x=360):
+    return dict(type="tag", text=text, screen=(x, y), t0=t0, t1=t1, size=size, mode=mode, rot=rot, fade=0.15)
+
+def icon(kind, t0, t1, x=360, y=560, r=105, fill=(230, 110, 20), bob=7):
+    return dict(type="icon", kind=kind, screen=(x, y), t0=t0, t1=t1, r=r, fill=fill, bob=bob, fade=0.2)
+
+def place(name, geo, t0, t1, dy=-62, size=44):
+    return [dict(type="pin", geo=geo, t0=t0, t1=t1),
+            dict(type="tag", text=name, geo=geo, dy=dy, t0=t0, t1=t1, size=size, mode="blue", fade=0.15)]
+
+def gift(n, title, t0, t1):
+    return [tag(f"GIFT #{n}", t0, t1, 190, 66, "yellow", -4), tag(title, t0 + 0.3, t1, 280, 54, "red", 2)]
+
+EVENTS = [
+    dict(type="state", t0=1.9, t1=42.3, fade=0.8),
+    dict(type="badge", screen=(360, 830), t0=0.12, t1=1.7, fade=0.5, r=90, shape="hex", spin=-34),
+    # hook
+    icon("gift", -0.4, 2.3, y=560, r=140, fill=(210, 36, 46)),
+    tag("Kis state ne", -0.4, 2.35, 230, 74, "white", -4),
+    tag("BHARAT ko kya diya?", -0.4, 2.35, 335, 52, "red", 2),
+    tag("Aaj ki baari", 2.55, 4.3, 230, 56, "white", -3),
+    tag("MAHARASHTRA", "w1:maharashtra", 4.3, 330, 74, "yellow", 2),
+    # 1 Mumbai
+    *gift(1, "MUMBAI", 4.44, 10.85),
+    *place("Mumbai", mumbai, "w2:mumbai", 10.85),
+    icon("rupee", "w2:financial", 7.45, y=455),
+    tag("Financial Capital", "w2:financial", 7.45, 800, 52),
+    icon("bank", "w3:rbi", 10.85, x=190, y=455, r=88, fill=(50, 90, 190)),
+    tag("RBI", "w3:rbi+0.2", 10.85, 800, 50, "white", 0, 205),
+    icon("chart", "w3:stock", 10.85, x=530, y=455, r=88, fill=(30, 160, 80)),
+    tag("Asia ka sabse", "w3:stock", 10.85, 800, 34, "white", 0, 515),
+    tag("purana exchange", "w3:stock+0.15", 10.85, 846, 34, "white", 0, 515),
+    # 2 Bollywood
+    *gift(2, "BOLLYWOOD", 10.96, 15.05),
+    icon("film", 11.5, 15.05, r=130, fill=(150, 50, 180)),
+    dict(type="confetti", screen=(360, 540), t0="w4:bollywood", dur=1.4),
+    tag("Filmon ka DIL", "w5:dil", 15.05, 760, 58, "white", -3),
+    *place("Mumbai", mumbai, "w5:mumbai", 15.05),
+    # 3 Train
+    *gift(3, "PEHLI TRAIN", 15.16, 19.6),
+    icon("train", 15.4, 16.6, r=130, fill=(210, 36, 46)),
+    tag("1853", "w7:1853", 19.6, 430, 120, "yellow", -3),
+    dict(type="ride", t0=16.75, t1=19.6, y=720, run=2.4, fade=0.15),
+    tag("Bori Bunder", "w7:bori", 19.6, 790, 36, "blue", 0, 160),
+    tag("Thane", "w7:thane", 19.6, 790, 40, "blue", 0, 590),
+    # 4 Caves
+    *gift(4, "AJANTA - ELLORA", 19.69, 22.98),
+    icon("cave", 19.85, 22.98, r=100, y=440),
+    *place("Ajanta", ajanta, "w8:ajanta", 22.98),
+    *place("Ellora", ellora, "w8:ellora", 22.98, dy=60),
+    tag("Patthar mein kahaniyan", "w9:patthar", 22.98, 880, 40),
+    # 5 Alphonso
+    *gift(5, "HAPUS AAM", 23.08, 26.65),
+    *place("Ratnagiri", ratna, "w10:ratnagiri", 26.65),
+    icon("mango", "w10:hapus", 26.65, y=440, r=115, fill=(245, 165, 0)),
+    tag("ALPHONSO", "w10:alphonso", 26.65, 830, 62, "yellow", -3),
+    dict(type="confetti", screen=(360, 500), t0="w11:paani", dur=0.9),
+    # 6 Nashik
+    *gift(6, "NASHIK", 26.74, 30.55),
+    *place("Nashik", nashik, "w12:nashik", 30.55),
+    icon("grapes", "w13:angooron", 30.55, y=430, r=115, fill=(130, 50, 170)),
+    tag("Wine Capital", "w13:wine", 30.55, 830, 58),
+    # 7 Ganesh
+    *gift(7, "GANESH CHATURTHI", 30.64, 34.3),
+    icon("modak", 30.9, 34.3, y=560, r=130, fill=(230, 90, 20)),
+    tag("Ganpati Bappa", "w15:ganpati", 34.3, 760, 66, "yellow", -3),
+    tag("MORYA!", "w15:morya", 34.3, 855, 84, "red", 3),
+    dict(type="confetti", screen=(360, 540), t0="w15:ganpati", dur=1.7, count=140),
+    # bonus
+    tag("EK AUR GIFT!", 34.4, 37.25, 190, 64, "yellow", -4),
+    icon("chart", "w16:sabse", 36.3, y=480, r=110, fill=(30, 160, 80)),
+    tag("Sabse badi", "w16:sabse", 36.3, 680, 62),
+    tag("STATE ECONOMY", "w16:state", 36.3, 775, 54, "red", -2),
+    icon("chip", 36.3, 37.25, y=480, r=120, fill=(40, 150, 240)),
+    *place("Pune", pune, 36.3, 37.25),
+    tag("IT HUB", "w17:it", 37.25, 700, 70, "yellow"),
+    # outro
+    icon("gift", 37.3, 38.55, y=520, r=135, fill=(210, 36, 46)),
+    tag("Maharashtra ka", 37.35, 38.55, 230, 58),
+    tag("GIFT PACK", "w18:gift", 38.55, 325, 72, "yellow", -3),
+    tag("Agla state kaun sa?", 38.65, 40.05, 300, 56, "red", -3),
+    tag("?", 38.8, 40.05, 560, 260, "yellow", 6),
+    tag("COMMENT karo", "w20:comment", 41.25, 300, 64, "yellow", -3),
+    tag("apne state ka naam", "w20:apne", 41.25, 400, 46),
+    tag("SUBSCRIBE", "w21:subscribe", 42.2, 520, 78, "red", -2),
+    icon("gift", 42.35, 44.04, y=560, r=140, fill=(210, 36, 46), bob=0),
+    tag("Kis state ne", 42.4, 44.04, 230, 74, "white", -4),
+    tag("BHARAT ko kya diya?", "w22:bharat", 44.04, 335, 52, "red", 2),
+]
 FINALE = None
-
-# ---------------- camera: a new move roughly every 3 s
-INDIA = (80.5, 22.5, 19, 0, 34)
-UPV = (80.6, 26.9, 58, -6, 40)
-
-
-def over(lon, lat, z, rot, tilt):
-    """Frame a place so it sits below the sticker (about y=830)."""
-    z = z * 0.6
-    return (lon, lat + 190.0 / z * 1.05, z, rot, tilt)
-
-
-START = (80.6, 26.8, 70, -34, 52)
-CAMERA = [(0.0,) + START, (1.9,) + INDIA]
-
-
-def beat(t, pose, move=0.85, drift=True):
-    lon, lat, z, rot, tilt = pose
-    _, plon, plat, pz, prot, ptilt = CAMERA[-1]
-    # slow drift until the next beat starts, then fly to the new pose
-    CAMERA.append((t - 0.1, plon, plat, pz * 1.05, prot + 2.5, ptilt))
-    CAMERA.append((t - 0.1 + move, lon, lat, z, rot, tilt))
-
-
-beat(2.75, UPV)
-beat(4.37, over(77.7, 29.3, 82, 12, 46))     # chini - west UP
-beat(6.45, over(79.6, 28.4, 68, -10, 38))    # ganna
-beat(8.89, over(80.71, 26.92, 88, 14, 50))   # Malihabad
-beat(11.9, over(80.71, 26.92, 66, -8, 40))
-beat(13.55, over(80.95, 26.85, 90, -16, 48))  # Kathak
-beat(17.3, over(78.04, 27.17, 90, 12, 50))   # Agra
-beat(19.75, over(78.04, 27.17, 72, -10, 40))
-beat(21.95, over(82.99, 25.32, 86, -14, 48))  # Varanasi
-beat(25.0, over(82.99, 25.32, 98, 8, 52))
-beat(26.6, over(77.71, 28.98, 90, 16, 50))   # Meerut
-beat(31.2, over(81.85, 25.44, 84, -14, 48))  # Prayagraj
-beat(33.9, over(81.85, 25.44, 64, 8, 40))
-beat(35.2, (80.6, 27.6, 56, 0, 36))          # Lok Sabha
-beat(39.35, (80.6, 27.2, 48, -10, 40))
-beat(41.05, INDIA, 1.0)
-beat(43.95, (80.5, 22.5, 22, 10, 40))
-beat(45.38, START, 2.6)                      # back to the first frame -> seamless loop
-EVENTS = []
-
-
-def E(**k):
-    EVENTS.append(k)
-
-
-def sticker(name, t0, t1, x=360, y=510, size=350):
-    E(type="sticker", name=name, screen=(x, y), size=size, t0=t0, t1=t1, fade=0.12)
-
-
-def tag(text, t0, t1, y, size=64, mode="white", rot=0, x=360):
-    E(type="tag", text=text, screen=(x, y), size=size, mode=mode, rot=rot, t0=t0, t1=t1, fade=0.12)
-
-
-def gift(n, t0, t1, lon, lat, place):
-    tag(f"GIFT #{n}", t0, t1, 150, 56, "red", -4)
-    E(type="pin", geo=(lon, lat), t0=t0 + 0.5, t1=t1, fade=0.1)
-    E(type="tag", text=place, geo=(lon, lat), dy=62, size=40, mode="blue", t0=t0 + 0.7, t1=t1, fade=0.1)
-
-
-# UP stays outlined on the map, brighter for the intro and the Lok Sabha beat
-E(type="poly", coords=_UP, color=(255, 190, 40), line=(255, 240, 170), alpha=0.16, t0=0.0, t1=49, **{"in": 0.01})
-E(type="poly", coords=_UP, color=(255, 190, 40), line=(255, 240, 170), alpha=0.22, t0=2.7, t1=4.4)
-E(type="poly", coords=_UP, color=(255, 190, 40), line=(255, 240, 170), alpha=0.22, t0=35.2, t1=41.0)
-
-# hook
-tag("KIS STATE NE", 0.25, 2.6, 250, 70, "white", -3)
-tag("BHARAT KO", 0.8, 2.6, 345, 84, "yellow", 2)
-tag("KYA DIYA?", 1.4, 2.6, 450, 84, "red", -3)
-sticker("gift", 0.12, 2.6, y=680, size=330)
-# aaj ki baari
-tag("AAJ KI BAARI", 2.8, 4.25, 200, 58, "white", -3)
-tag("UTTAR PRADESH", "w1:Uttar", 4.25, 310, 70, "red", 2)
-sticker("gift", 3.0, 4.25, y=930, size=190)
-
-gift(1, 4.4, 8.75, 77.71, 29.47, "West UP")
-tag("CHEENI", "w2:cheeni", 6.3, 250, 84, "yellow", 3)
-sticker("sugar", "w2:chai", 6.3)
-sticker("cane", 6.45, 8.75)
-tag("GANNA: NO. 1", "w3:zyada", 8.75, 250, 68, "white", -3)
-
-gift(2, 8.92, 13.5, 80.71, 26.92, "Malihabad")
-tag("AAMON KA RAJA", "w4:aamon", 10.4, 250, 64, "yellow", -3)
-sticker("mango", "w4:aamon", 11.9)
-tag("DUSSEHRI AAM", "w5:Dussehri", 11.9, 250, 68, "yellow", 3)
-sticker("sun", 12.05, 13.5)
-tag("GARMI KI KHUSHI", 12.1, 13.5, 250, 60, "white", -3)
-
-gift(3, 13.63, 17.2, 80.95, 26.85, "Lucknow")
-tag("KATHAK", "w7:Kathak", 17.2, 250, 96, "yellow", -3)
-sticker("dance", 13.75, 15.55)
-sticker("ghungroo", 15.55, 17.2)
-
-gift(4, 17.37, 21.85, 78.04, 27.17, "Agra")
-tag("TAJ MAHAL", "w9:Taj", 21.85, 250, 86, "yellow", 2)
-sticker("taj", "w9:Taj", 21.85, size=380)
-sticker("selfie", "w10:selfie", 21.85, x=580, y=690, size=200)
-
-gift(5, 21.97, 26.5, 82.99, 25.32, "Varanasi")
-tag("KASHI", "w11:Kashi", 23.45, 250, 100, "yellow", -3)
-sticker("diya", 22.2, 25.3)
-tag("GANGA AARTI", "w12:Ganga", 25.3, 250, 74, "yellow", 2)
-tag("BANARASI SAREE", "w12:Banarasi", 26.5, 250, 60, "white", -2)
-sticker("sari", "w12:Banarasi", 26.5)
-
-gift(6, 26.63, 31.15, 77.71, 28.98, "Meerut")
-tag("1857", 27.7, 31.15, 260, 120, "red", -4)
-sticker("fire", "w14:chingari", 31.15)
-
-gift(7, 31.28, 35.1, 81.85, 25.44, "Prayagraj")
-tag("KUMBH MELA", "w15:Kumbh", 35.1, 250, 78, "yellow", -3)
-sticker("tent", 31.6, 35.1)
-tag("SABSE BADA MELA", "w16:bada", 35.1, 725, 52, "red", 2)
-
-tag("BONUS", 35.25, 39.25, 150, 60, "red", -4)
-tag("LOK SABHA", "w17:Lok", 39.25, 250, 74, "white", 2)
-sticker("parl", "w17:Lok", 39.25, y=500, size=290)
-E(type="counter", fmt="{n} SEATS", n0=1, n1=80, c0="w17:zyada", c1="w17:80:e", screen=(360, 830), size=92,
-  t0="w17:zyada", t1=39.25, fade=0.12)
-
-tag("UP KA GIFT PACK", 39.4, 40.95, 230, 62, "yellow", -3)
-for i, (n, x, y) in enumerate([("cane", 180, 430), ("mango", 360, 430), ("ghungroo", 540, 430), ("taj", 180, 620),
-                               ("diya", 360, 620), ("fire", 540, 620), ("tent", 270, 810), ("parl", 450, 810)]):
-    sticker(n, 39.45 + i * 0.09, 40.95, x=x, y=y, size=185)
-
-tag("AGLA STATE?", 41.1, 43.9, 250, 86, "red", -4)
-sticker("chat", 41.3, 43.9, y=520, size=300)
-tag("COMMENT KARO", "w20:Comment", 43.9, 790, 64, "yellow", 3)
-sticker("bell", 43.98, 45.35, size=330)
-tag("SUBSCRIBE", "w21:subscribe", 45.35, 250, 90, "red", -3)
-sticker("gift", 45.6, 48.1, y=680, size=330)
-tag("KIS STATE NE", 45.5, 48.1, 250, 70, "white", -3)
-tag("BHARAT KO", 46.2, 48.1, 345, 84, "yellow", 2)
-tag("KYA DIYA?", 46.9, 48.1, 450, 84, "red", -3)

@@ -252,7 +252,53 @@ def _rot(pts, deg):
 
 def draw_icon(img, kind, cx, cy, k, col, bg):
     AA = cv2.LINE_AA
-    if kind == "car":
+    R = lambda x0, y0, x1, y1, c=col: cv2.fillPoly(img, [_S([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], k, cx, cy)], c, AA)
+    O = lambda x, y, r, c=col: cv2.circle(img, (int(cx + x * k), int(cy + y * k)), max(1, int(r * k)), c, -1, AA)
+    P = lambda q, c=col: cv2.fillPoly(img, [_S(q, k, cx, cy)], c, AA)
+    L = lambda q, w, c=col: cv2.polylines(img, [_S(q, k, cx, cy)], False, c, max(1, int(w * k)), AA)
+    if kind == "rupee":
+        L([[-24, -36], [26, -36]], 9); L([[-24, -18], [26, -18]], 9)
+        L([[-20, -36], [0, -36], [14, -27], [12, -12], [-2, -3], [-22, -3], [14, 40]], 9)
+    elif kind == "bank":
+        P([[-48, -18], [0, -46], [48, -18]]); R(-46, 26, 46, 38)
+        for x in (-34, -11, 12, 35):
+            R(x - 6, -10, x + 6, 20)
+    elif kind == "chart":
+        for i, h in enumerate((18, 34, 52)):
+            R(-40 + i * 30, 36 - h, -20 + i * 30, 36)
+        L([[-42, 0], [-12, -24], [6, -14], [40, -42]], 6); P([[24, -46], [47, -47], [43, -24]])
+    elif kind == "film":
+        R(-40, -12, 40, 36); P([[-42, -30], [36, -48], [40, -32], [-38, -14]])
+        for x in (-24, 2, 26):
+            P([[x, -34 - x * 0.22], [x + 10, -37 - x * 0.22], [x + 2, -20 - x * 0.22], [x - 8, -18 - x * 0.22]], bg)
+        P([[-8, 0], [18, 12], [-8, 25]], bg)
+    elif kind == "train":
+        R(-34, -40, 34, 24); O(-16, 24, 6); R(-24, -28, -4, -8, bg); R(4, -28, 24, -8, bg); O(-18, 8, 6, bg); O(18, 8, 6, bg)
+        L([[-20, 28], [-38, 48]], 7); L([[20, 28], [38, 48]], 7); L([[-30, 40], [30, 40]], 5)
+    elif kind == "cave":
+        P([[-52, 36], [-40, -14], [-16, -42], [20, -40], [42, -12], [52, 36]])
+        for x, w, h in ((-24, 9, 4), (4, 14, -10), (32, 8, 8)):
+            R(x - w, h, x + w, 36, bg); O(x, h, w, bg)
+    elif kind == "mango":
+        cv2.ellipse(img, (int(cx), int(cy + 6 * k)), (int(38 * k), int(29 * k)), -35, 0, 360, col, -1, AA)
+        L([[20, -20], [25, -38]], 7); P([[25, -34], [4, -48], [-16, -40], [4, -30]])
+    elif kind == "grapes":
+        for x, y in ((-24, -16), (0, -16), (24, -16), (-12, 5), (12, 5), (0, 26)):
+            O(x, y, 13)
+        L([[0, -28], [6, -46]], 6); P([[6, -40], [28, -48], [30, -32]])
+    elif kind == "modak":
+        P([[-44, 18], [-36, -2], [-14, -20], [0, -46], [14, -20], [36, -2], [44, 18], [30, 36], [-30, 36]])
+        for x in (-22, -8, 8, 22):
+            L([[0, -34], [x, 30]], 3, bg)
+    elif kind == "chip":
+        R(-28, -28, 28, 28); R(-13, -13, 13, 13, bg)
+        for x in (-18, 0, 18):
+            L([[x, -44], [x, -30]], 6); L([[x, 30], [x, 44]], 6); L([[-44, x], [-30, x]], 6); L([[30, x], [44, x]], 6)
+    elif kind == "gift":
+        R(-36, -8, 36, 40); R(-44, -24, 44, -8); R(-6, -24, 6, 40, bg)
+        for sx in (-1, 1):
+            P([[0, -24], [sx * 30, -46], [sx * 34, -28]])
+    elif kind == "car":
         cv2.fillPoly(img, [_S([[-52, 12], [-52, -6], [-34, -10], [-20, -34], [22, -34], [38, -10], [54, -4], [54, 12]], k, cx, cy)], col, AA)
         for dx in (-30, 30):
             cv2.circle(img, (int(cx + dx * k), int(cy + 14 * k)), max(3, int(11 * k)), bg, -1, AA)
@@ -914,29 +960,6 @@ def cv_confetti(img, ev, cam, t, tip, ctx):
         cv2.rectangle(img, (int(x), int(y)), (int(x) + 8, int(y) + 5), C(*col), -1)
 
 
-_stk = {}
-
-
-def pl_sticker(pil, ev, cam, t, tip, ctx):
-    a = fade_of(ev, t); p = anchor(ev, cam, tip)
-    if p is None or a <= 0.01:
-        return
-    n = ev["name"]
-    if n not in _stk:
-        _stk[n] = Image.open(os.path.join(HERE, "assets", "stickers", n + ".png")).convert("RGBA")
-    k = popf(t, ev["t0"], 0.32)
-    r = int(ev.get("size", 340) * k)
-    if r < 8:
-        return
-    im = _stk[n].resize((r, r), Image.LANCZOS)
-    wob = 4 * math.sin((t - ev["t0"]) * 2.6) + ev.get("rot", 0)
-    im = im.rotate(wob, resample=Image.BICUBIC, expand=True)
-    if a < 1:
-        im.putalpha(im.split()[3].point(lambda v: int(v * a)))
-    y = p[1] + 8 * math.sin((t - ev["t0"]) * 3.1)
-    pil.alpha_composite(im, (int(p[0] - im.width / 2), int(y - im.height / 2)))
-
-
 def pl_tag(pil, ev, cam, t, tip, ctx):
     a = fade_of(ev, t); p = anchor(ev, cam, tip)
     if p is None or a <= 0.01:
@@ -991,8 +1014,48 @@ def pl_arrow_label(pil, ev, cam, t, tip, ctx):
     d3.text((min(max(e[0] - w / 2, 12), W - w - 12), e[1] - 70), ev["label"], font=f2, fill=(255, 255, 255), stroke_width=5, stroke_fill=(6, 12, 24))
 
 
-CV_TYPES = dict(icon=cv_icon, badge=cv_badge, pin=cv_pin, poly=cv_poly, country=cv_country, water=cv_water, frost=cv_frost, arrow=cv_arrow, confetti=cv_confetti)
-PIL_TYPES = dict(sticker=pl_sticker, tag=pl_tag, counter=pl_counter, bubble=pl_bubble, arrow=pl_arrow_label)
+_MH = [np.array(r, float) for r in json.load(open(os.path.join(HERE, "assets", "maharashtra.json")))]
+
+
+def cv_state(img, ev, cam, t, tip, ctx):
+    """Spotlight + glowing outline of the state (dims everything outside it)."""
+    a = fade_of(ev, t) * smooth((t - ev["t0"]) / 0.6)
+    if a <= 0.01:
+        return
+    pts = [np.round(forward(np.stack([r[:, 0], ym(r[:, 1])], 1), cam)[0] * 16).astype(np.int32) for r in _MH]
+    m = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(m, pts, 255, cv2.LINE_AA, 4)
+    mf = (m.astype(np.float32) / 255)[..., None]
+    out = img.astype(np.float32) * (1 - 0.48 * a)
+    inside = img.astype(np.float32) * (1 - 0.20 * a) + np.array(C(255, 150, 40), np.float32) * 0.20 * a
+    img[:] = np.clip(out * (1 - mf) + inside * mf, 0, 255).astype(np.uint8)
+    gl = np.zeros_like(img)
+    cv2.polylines(gl, pts, True, C(255, 140, 30), 14, cv2.LINE_AA, 4)
+    gl = cv2.GaussianBlur(gl, (0, 0), 9)
+    img[:] = np.clip(img.astype(np.float32) + gl.astype(np.float32) * a, 0, 255).astype(np.uint8)
+    cv2.polylines(img, pts, True, C(255, 244, 220), 3, cv2.LINE_AA, 4)
+
+
+def cv_ride(img, ev, cam, t, tip, ctx):
+    """Train on a straight schematic track (screen space)."""
+    a = fade_of(ev, t)
+    if a <= 0.01:
+        return
+    y = ev.get("y", 700); x0, x1 = 110, 610
+    ov = img.copy()
+    for x in range(x0, x1 + 1, 28):
+        cv2.line(ov, (x, y - 16), (x, y + 16), C(120, 85, 55), 9, cv2.LINE_AA)
+    for dy in (-9, 9):
+        cv2.line(ov, (x0, y + dy), (x1, y + dy), C(245, 245, 245), 5, cv2.LINE_AA)
+    for x in (x0, x1):
+        pin(ov, x, y, t)
+    k = smooth((t - ev["t0"] - 0.2) / ev.get("run", 2.4))
+    hexi(ov, "train", x0 + (x1 - x0) * k, y - 62, 58, (210, 36, 46))
+    cv2.addWeighted(ov, a, img, 1 - a, 0, img)
+
+
+CV_TYPES = dict(state=cv_state, ride=cv_ride, icon=cv_icon, badge=cv_badge, pin=cv_pin, poly=cv_poly, country=cv_country, water=cv_water, frost=cv_frost, arrow=cv_arrow, confetti=cv_confetti)
+PIL_TYPES = dict(tag=pl_tag, counter=pl_counter, bubble=pl_bubble, arrow=pl_arrow_label)
 for _e in EVENTS:
     if _e["type"] not in CV_TYPES and _e["type"] not in PIL_TYPES:
         raise ValueError("unknown event type: " + str(_e["type"]))
